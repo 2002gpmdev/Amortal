@@ -1,0 +1,15 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(90deg, #FFD400, #0095D9, #FFD400);
+  background-size: 200% 100%;
+  animation: fondo 6s linear infinite;
+}
+
+@keyframes fondo {
+  to { background-position: -200% 0; }
+}
