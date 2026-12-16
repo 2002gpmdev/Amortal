@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import '../styles/Login.css'
+import Footer from '../components/Footer'
+import Carousel from '../components/Carousel'
 import img1 from '../assets/personasFelices.png'
 import img2 from '../assets/personasFelices2.png'
 import img3 from '../assets/personasFelices3.png'
@@ -7,19 +9,9 @@ import img4 from '../assets/personasFelices4.png'
 import img5 from '../assets/personasFelices5.png'
 
 const images = [img1, img2, img3, img4, img5]
-const SLIDE_INTERVAL = 3000 // ms entre fotos del carrusel
 
 function Login() {
-  const [current, setCurrent] = useState(0)
   const [form, setForm] = useState({ email: '', password: '' })
-
-  // Carrusel: cambia de foto cada 3s y limpia el intervalo al desmontar
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % images.length)
-    }, SLIDE_INTERVAL)
-    return () => clearInterval(timer)
-  }, [])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -29,22 +21,14 @@ function Login() {
   const handleSubmit = (e) => {
     e.preventDefault()
     // TODO: conectar con el backend cuando esté listo
-    console.log('Login:', form)
+    console.log('Login:', form.email)
   }
 
   return (
     <div className="login-page">
       <main className="login-main">
         <section className="login-photo">
-          {images.map((img, i) => (
-            <img
-              key={img}
-              src={img}
-              alt=""
-              aria-hidden="true"
-              className={i === current ? 'active' : ''}
-            />
-          ))}
+          <Carousel images={images} />
         </section>
 
         <p className="login-caption">Si... ¡Se muere por amor!</p>
@@ -101,10 +85,7 @@ function Login() {
         </section>
       </main>
 
-      <footer className="login-footer">
-        © {new Date().getFullYear()} AMORtal - Gabriel Pedraza Martínez - Todos
-        los derechos reservados
-      </footer>
+      <Footer />
     </div>
   )
 }

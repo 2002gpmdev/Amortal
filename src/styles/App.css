@@ -1,0 +1,364 @@
+/* ========== HOME ========== */
+.home {
+  /* ÚNICO tamaño de letra de la app: cámbialo solo aquí */
+  --app-font-size: 1.1rem;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+  font-size: var(--app-font-size);
+  color: white;
+}
+
+/* títulos y párrafos usan el mismo tamaño que el resto */
+.home h1,
+.home h2,
+.home h3,
+.home p {
+  font-size: inherit;
+}
+
+.home-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* panel central: más ancho y un poco más alto */
+.home-panel {
+  width: 88vw;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  align-self: center;
+  width: min(80vw, 1000px);
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
+  padding: 0.5rem 1.5rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.15rem 0.5rem;
+  background: none;
+  border: none;
+  font: inherit;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+/* icono (emoji) dentro de un círculo */
+.nav-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.nav-label {
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nav-item:hover {
+  color: white;
+  transform: translateY(-3px);
+}
+
+.nav-item:hover .nav-icon {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* pestaña activa */
+.nav-item.active {
+  color: #ffd400;
+}
+
+.nav-item.active .nav-icon {
+  background: #0095d9;
+  border-color: #ffd400;
+  box-shadow: 0 0 18px rgba(0, 149, 217, 0.7);
+}
+
+.nav-item:focus-visible {
+  outline: 3px solid rgba(255, 212, 0, 0.5);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+
+/* ========== MÓVIL ========== */
+@media (max-width: 768px) {
+  .home-panel {
+    width: 96vw;
+    height: 72vh;
+    padding: 1.25rem;
+    border-radius: 24px;
+  }
+
+  .navbar {
+    width: 96vw;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .nav-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.7rem;
+  }
+}
+
+
+/* ==========================================================
+   ==========================================================
+   ===============   Estilos de Profile.jsx   ===============
+   ==========================================================
+   ========================================================== */
+
+/* el panel se aprieta para que el perfil ocupe casi todo, con algo de margen */
+.home-panel:has(.profile) {
+  align-items: stretch;
+  padding: clamp(0.5rem, 1vw, 0.9rem);
+  overflow: hidden;
+}
+
+.profile {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+/* ---------- FOTOS (izquierda) ---------- */
+.profile-photos {
+  position: relative;
+  min-height: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 212, 0, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* nombre, edad y ciudad sobre la foto */
+.profile-photos-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 3rem 1.5rem 1.25rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  pointer-events: none;
+}
+
+.profile-photos-tag h2 {
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.profile-photos-tag p {
+  margin-top: 0.25rem;
+  color: #ffd400;
+  font-weight: 600;
+}
+
+/* ---------- INFORMACIÓN (derecha) ---------- */
+.profile-info {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-right: 0.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 212, 0, 0.5) transparent;
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.profile-top h1 {
+  font-weight: 800;
+}
+
+/* tarjetas de cada apartado */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.profile-card h3 {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd400;
+}
+
+.profile-bio {
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* filas de datos */
+.profile-list {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: rgba(0, 149, 217, 0.25);
+  border: 1px solid rgba(0, 149, 217, 0.6);
+  border-radius: 50%;
+}
+
+.profile-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+/* el campo (Tabaco, Altura, Nombre...), en azul */
+.profile-row-label {
+  font-weight: 700;
+  color: #0095d9;
+}
+
+/* el dato (No fumo, 178 cm...), en blanco */
+.profile-row-value {
+  font-weight: 600;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+/* intereses */
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.profile-chip {
+  padding: 0.4rem 0.9rem;
+  background: rgba(0, 149, 217, 0.25);
+  border: 1px solid rgba(0, 149, 217, 0.7);
+  border-radius: 999px;
+  font-weight: 600;
+  color: white;
+}
+
+/* botón de editar perfil */
+.profile-btn {
+  flex-shrink: 0;
+  padding: 0.45rem 0.95rem;
+  background: none;
+  border: 1.5px solid #0095d9;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.profile-btn:hover {
+  background: #0095d9;
+  transform: translateY(-2px);
+}
+
+.profile-btn-main {
+  background: #ffd400;
+  border-color: #ffd400;
+  color: #222;
+}
+
+.profile-btn-main:hover {
+  background: #ffe34d;
+}
+
+.profile-btn:focus-visible {
+  outline: 3px solid rgba(255, 212, 0, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---------- MÓVIL ---------- */
+@media (max-width: 768px) {
+  .profile {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(180px, 38%) minmax(0, 1fr);
+  }
+
+  .profile-top {
+    flex-wrap: wrap;
+  }
+}
