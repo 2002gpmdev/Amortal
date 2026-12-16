@@ -1,9 +1,9 @@
 const NAV_ITEMS = [
-  { id: 'profile', icon: '👤', label: 'Profile' },
-  { id: 'discover', icon: '🔍', label: 'Discover' },
+  { id: 'profile', icon: '👤', label: 'Perfil' },
+  { id: 'discover', icon: '🔍', label: 'Descubrir' },
   { id: 'likes', icon: '❤️', label: 'Like' },
   { id: 'chats', icon: '💬', label: 'Chats' },
-  { id: 'settings', icon: '⚙️', label: 'Settings' },
+  { id: 'settings', icon: '⚙️', label: 'Ajustes' },
 ]
 
 function NavBar({ active, onChange }) {

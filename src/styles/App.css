@@ -362,3 +362,224 @@
     flex-wrap: wrap;
   }
 }
+
+
+
+
+/* ==========================================================
+   ==========================================================
+   ===============   Estilos de Discover.jsx   ==============
+   ==========================================================
+   ========================================================== */
+
+/* Discover reutiliza el layout de Profile (.profile, .profile-photos,
+   .profile-card, .profile-row...). Aquí solo está lo propio de esta pantalla. */
+
+/* panel de reacciones: se queda fijo arriba mientras se hace scroll */
+.discover-actions {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+}
+
+.discover-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.75rem;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.discover-action-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.discover-action:hover {
+  transform: translateY(-3px);
+  color: white;
+}
+
+/* No me gusta: neutro */
+.discover-action.nope:hover .discover-action-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: white;
+}
+
+/* Me gusta: azul de la app */
+.discover-action.like .discover-action-icon {
+  border-color: rgba(0, 149, 217, 0.7);
+}
+
+.discover-action.like:hover .discover-action-icon {
+  background: #0095d9;
+  border-color: #0095d9;
+  box-shadow: 0 0 18px rgba(0, 149, 217, 0.7);
+}
+
+/* Me encanta: amarillo de la app */
+.discover-action.love .discover-action-icon {
+  border-color: rgba(255, 212, 0, 0.7);
+}
+
+.discover-action.love:hover .discover-action-icon {
+  background: rgba(255, 212, 0, 0.3);
+  border-color: #ffd400;
+  box-shadow: 0 0 18px rgba(255, 212, 0, 0.7);
+}
+
+.discover-action.love:hover {
+  color: #ffd400;
+}
+
+.discover-action:focus-visible {
+  outline: 3px solid rgba(255, 212, 0, 0.5);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+
+/* ---------- MÓVIL ---------- */
+@media (max-width: 768px) {
+  .discover-action-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 1.7rem;
+  }
+}
+
+/* ==========================================================
+   ==========================================================
+   =================   Estilos de Like.jsx   ================
+   ==========================================================
+   ========================================================== */
+
+/* el panel se aprieta para que la lista ocupe casi todo */
+.home-panel:has(.likes) {
+  align-items: stretch;
+  padding: clamp(0.5rem, 1vw, 0.9rem);
+  overflow: hidden;
+}
+
+/* cuadrícula: 2 tarjetas por fila, cada fila mide un tercio del alto del panel */
+.likes {
+  --likes-gap: 0.9rem;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: calc((100% - 2 * var(--likes-gap)) / 3);
+  gap: var(--likes-gap);
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 212, 0, 0.5) transparent;
+}
+
+/* tarjeta: 50% del ancho y 1/3 del alto */
+.like-card {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+}
+
+/* carrusel pequeño, vertical 4:5 como en el registro */
+.like-photo {
+  flex-shrink: 0;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 212, 0, 0.35);
+}
+
+/* nombre, edad y ciudad */
+.like-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.like-info h2 {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.like-info p {
+  color: #ffd400;
+  font-weight: 600;
+}
+
+/* botón abrir perfil */
+.like-btn {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  background: #ffd400;
+  border: 1.5px solid #ffd400;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: #222;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.like-btn:hover {
+  background: #ffe34d;
+  transform: translateY(-2px);
+}
+
+.like-btn:focus-visible {
+  outline: 3px solid rgba(255, 212, 0, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---------- MÓVIL ---------- */
+@media (max-width: 768px) {
+  .likes {
+    grid-template-columns: 1fr;
+  }
+
+  .like-card {
+    gap: 0.75rem;
+  }
+
+  .like-btn {
+    padding: 0.5rem 0.9rem;
+  }
+}

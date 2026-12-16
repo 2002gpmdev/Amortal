@@ -7,26 +7,10 @@ import img5 from '../assets/personasFelices5.png'
 
 const PHOTOS = [img1, img2, img3, img4, img5]
 
-// Datos de ejemplo hasta tener backend
-const USER = {
-  name: 'Gabriel',
-  city: 'Valencia',
-  birthdate: '1998-05-14',
-  height: '178 cm',
-  gender: 'Hombre',
-  orientation: 'Heterosexual',
-  bio: 'Desarrollador, amante del cine y de las rutas de fin de semana. Busco a alguien con quien reír, viajar y no tomarse todo demasiado en serio.',
-  lookingFor: 'Una relación seria',
-  interests: [
-    '🎬 Cine', '🥾 Senderismo', '🎮 Videojuegos', '🍕 Cocinar',
-    '✈️ Viajar', '🎸 Música en directo', '📚 Lectura', '🏋️ Gimnasio',
-    '🐶 Perros', '☕ Café', '📷 Fotografía', '🎲 Juegos de mesa',
-    '🏖️ Playa', '🍷 Vinos', '🎨 Arte', '🚴 Ciclismo',
-  ],
-  smoke: 'No fumo',
-  drink: 'Socialmente',
-  kids: 'Quiero hijos algún día',
-}
+// Solo lo que se usa en la etiqueta sobre el carrusel (datos de ejemplo hasta tener backend)
+const NAME = 'Gabriel'
+const CITY = 'Valencia'
+const BIRTHDATE = '1998-05-14'
 
 const getAge = (birthdate) => {
   const born = new Date(`${birthdate}T00:00:00`)
@@ -39,44 +23,10 @@ const getAge = (birthdate) => {
   return age
 }
 
-const formatDate = (birthdate) =>
-  new Date(`${birthdate}T00:00:00`).toLocaleDateString('es-ES', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-
-const AGE = getAge(USER.birthdate)
-
-const PERSONAL_ROWS = [
-  { icon: '🧑', label: 'Nombre', value: USER.name },
-  { icon: '📍', label: 'Ciudad', value: USER.city },
-  { icon: '🎂', label: 'Nacimiento', value: `${formatDate(USER.birthdate)} · ${AGE} años` },
-  { icon: '📏', label: 'Altura', value: USER.height },
-  { icon: '🙋', label: 'Me identifico como', value: USER.gender },
-  { icon: '💞', label: 'Orientación', value: USER.orientation },
-]
-
-const LIFESTYLE_ROWS = [
-  { icon: '🚬', label: 'Tabaco', value: USER.smoke },
-  { icon: '🍷', label: 'Alcohol', value: USER.drink },
-  { icon: '👶', label: 'Hijos', value: USER.kids },
-]
+const AGE = getAge(BIRTHDATE)
 
 // TODO: abrir el editor de perfil cuando exista la lógica
 const handleEditProfile = () => console.log('Editar perfil')
-
-function InfoRow({ icon, label, value }) {
-  return (
-    <li className="profile-row">
-      <span className="profile-row-icon" aria-hidden="true">{icon}</span>
-      <div className="profile-row-text">
-        <span className="profile-row-label">{label}</span>
-        <span className="profile-row-value">{value}</span>
-      </div>
-    </li>
-  )
-}
 
 function Profile() {
   return (
@@ -86,8 +36,8 @@ function Profile() {
         <Carousel images={PHOTOS} interval={4000} />
 
         <div className="profile-photos-tag">
-          <h2>{USER.name}, {AGE}</h2>
-          <p>📍 {USER.city}</p>
+          <h2>{NAME}, {AGE}</h2>
+          <p>📍 {CITY}</p>
         </div>
       </section>
 
@@ -104,38 +54,110 @@ function Profile() {
           </button>
         </header>
 
+        {/* SOBRE MÍ */}
         <article className="profile-card">
           <h3>Sobre mí</h3>
-          <p className="profile-bio">{USER.bio}</p>
+          <p className="profile-bio">
+            Desarrollador, amante del cine y de las rutas de fin de semana.
+            Busco a alguien con quien reír, viajar y no tomarse todo demasiado
+            en serio.
+          </p>
         </article>
 
+        {/* DATOS PERSONALES */}
         <article className="profile-card">
           <h3>Datos personales</h3>
           <ul className="profile-list">
-            {PERSONAL_ROWS.map((row) => <InfoRow key={row.label} {...row} />)}
+            <li className="profile-row">
+              <span className="profile-row-icon" aria-hidden="true">📏</span>
+              <div className="profile-row-text">
+                <span className="profile-row-label">Altura</span>
+                <span className="profile-row-value">178 cm</span>
+              </div>
+            </li>
+
+            <li className="profile-row">
+              <span className="profile-row-icon" aria-hidden="true">🙋</span>
+              <div className="profile-row-text">
+                <span className="profile-row-label">Me identifico como</span>
+                <span className="profile-row-value">Hombre</span>
+              </div>
+            </li>
+
+            <li className="profile-row">
+              <span className="profile-row-icon" aria-hidden="true">💞</span>
+              <div className="profile-row-text">
+                <span className="profile-row-label">Orientación</span>
+                <span className="profile-row-value">Heterosexual</span>
+              </div>
+            </li>
           </ul>
         </article>
 
+        {/* LO QUE BUSCO */}
         <article className="profile-card">
           <h3>Lo que busco</h3>
           <ul className="profile-list">
-            <InfoRow icon="🎯" label="Busco" value={USER.lookingFor} />
+            <li className="profile-row">
+              <span className="profile-row-icon" aria-hidden="true">🎯</span>
+              <div className="profile-row-text">
+                <span className="profile-row-label">Busco</span>
+                <span className="profile-row-value">Una relación seria</span>
+              </div>
+            </li>
           </ul>
         </article>
 
+        {/* INTERESES */}
         <article className="profile-card">
           <h3>Intereses</h3>
           <div className="profile-chips">
-            {USER.interests.map((interest) => (
-              <span key={interest} className="profile-chip">{interest}</span>
-            ))}
+            <span className="profile-chip">🎬 Cine</span>
+            <span className="profile-chip">🥾 Senderismo</span>
+            <span className="profile-chip">🎮 Videojuegos</span>
+            <span className="profile-chip">🍕 Cocinar</span>
+            <span className="profile-chip">✈️ Viajar</span>
+            <span className="profile-chip">🎸 Música en directo</span>
+            <span className="profile-chip">📚 Lectura</span>
+            <span className="profile-chip">🏋️ Gimnasio</span>
+            <span className="profile-chip">🐶 Perros</span>
+            <span className="profile-chip">☕ Café</span>
+            <span className="profile-chip">📷 Fotografía</span>
+            <span className="profile-chip">🎲 Juegos de mesa</span>
+            <span className="profile-chip">🏖️ Playa</span>
+            <span className="profile-chip">🍷 Vinos</span>
+            <span className="profile-chip">🎨 Arte</span>
+            <span className="profile-chip">🚴 Ciclismo</span>
           </div>
         </article>
 
+        {/* ESTILO DE VIDA */}
         <article className="profile-card">
           <h3>Estilo de vida</h3>
           <ul className="profile-list">
-            {LIFESTYLE_ROWS.map((row) => <InfoRow key={row.label} {...row} />)}
+            <li className="profile-row">
+              <span className="profile-row-icon" aria-hidden="true">🚬</span>
+              <div className="profile-row-text">
+                <span className="profile-row-label">Tabaco</span>
+                <span className="profile-row-value">No fumo</span>
+              </div>
+            </li>
+
+            <li className="profile-row">
+              <span className="profile-row-icon" aria-hidden="true">🍷</span>
+              <div className="profile-row-text">
+                <span className="profile-row-label">Alcohol</span>
+                <span className="profile-row-value">Socialmente</span>
+              </div>
+            </li>
+
+            <li className="profile-row">
+              <span className="profile-row-icon" aria-hidden="true">👶</span>
+              <div className="profile-row-text">
+                <span className="profile-row-label">Hijos</span>
+                <span className="profile-row-value">Quiero hijos algún día</span>
+              </div>
+            </li>
           </ul>
         </article>
       </section>
