@@ -3,14 +3,16 @@ import NavBar from '../components/NavBar'
 import Profile from './Profile'
 import Discover from './Discover'
 import Like from './Like'
+import Chats from './Chats'
+import Settings from './Settings'
 
 // Marcadores de posición: sustituye cada uno por su componente cuando exista
 const SCREENS = {
   profile: <Profile />,
   discover: <Discover />,
   likes: <Like />,
-  chats: <h2>Chats</h2>,
-  settings: <h2>Settings</h2>,
+  chats: <Chats />,
+  settings: <Settings />,
 }
 
 function Home() {
