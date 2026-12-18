@@ -4,19 +4,29 @@ import Profile from './Profile'
 import Discover from './Discover'
 import Like from './Like'
 import Chats from './Chats'
+import Chat from './Chat'
 import Settings from './Settings'
-
-// Marcadores de posición: sustituye cada uno por su componente cuando exista
-const SCREENS = {
-  profile: <Profile />,
-  discover: <Discover />,
-  likes: <Like />,
-  chats: <Chats />,
-  settings: <Settings />,
-}
 
 function Home() {
   const [active, setActive] = useState('discover') // pantalla por defecto
+  const [chatId, setChatId] = useState(null) // chat abierto (null = lista de chats)
+
+  // al cambiar de pestaña se cierra el chat abierto
+  const handleTab = (id) => {
+    setChatId(null)
+    setActive(id)
+  }
+
+  const SCREENS = {
+    profile: <Profile />,
+    discover: <Discover />,
+    likes: <Like />,
+    chats:
+      chatId === null
+        ? <Chats onOpenChat={setChatId} />
+        : <Chat key={chatId} chatId={chatId} onBack={() => setChatId(null)} />,
+    settings: <Settings />,
+  }
 
   return (
     <div className="home">
@@ -24,7 +34,7 @@ function Home() {
         <section className="home-panel">{SCREENS[active]}</section>
       </main>
 
-      <NavBar active={active} onChange={setActive} />
+      <NavBar active={active} onChange={handleTab} />
     </div>
   )
 }

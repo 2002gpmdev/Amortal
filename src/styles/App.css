@@ -746,7 +746,6 @@
   }
 }
 
-
 /* ==========================================================
    ==========================================================
    ================   Estilos de Settings.jsx   =============
@@ -1066,15 +1065,47 @@
   outline-offset: 2px;
 }
 
-/* ---------- PIE: GUARDAR Y DESHABILITAR CUENTA ---------- */
+/* ---------- PIE: CUENTA A LA IZQUIERDA, GUARDAR Y PELIGRO A LA DERECHA ---------- */
 .settings-footer {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.settings-footer-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* botones de cuenta (correo y contraseña): borde azul, más discretos que Guardar */
+.settings-secondary {
+  padding: 0.7rem 1.5rem;
+  background: none;
+  border: 1.5px solid #0095d9;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.settings-secondary:hover {
+  background: #0095d9;
+  transform: translateY(-2px);
+}
+
+.settings-secondary:focus-visible {
+  outline: 3px solid rgba(255, 212, 0, 0.5);
+  outline-offset: 2px;
+}
+
+/* guardar cambios: la acción principal, en amarillo */
 .settings-save {
   padding: 0.7rem 1.5rem;
   background: #ffd400;
@@ -1097,6 +1128,7 @@
   outline-offset: 2px;
 }
 
+/* deshabilitar cuenta: acción de peligro, en rojo */
 .settings-danger {
   padding: 0.7rem 1.5rem;
   background: #d62f2f;
@@ -1129,12 +1161,307 @@
     grid-template-columns: 4.5rem minmax(0, 1fr);
   }
 
-  .settings-footer {
+  .settings-footer,
+  .settings-footer-group {
     flex-direction: column;
+    align-items: stretch;
   }
 
+  .settings-secondary,
   .settings-save,
   .settings-danger {
     width: 100%;
+  }
+}
+
+
+
+
+
+
+/* ==========================================================
+   ==========================================================
+   ================   Estilos de Emojis.jsx   ===============
+   ==========================================================
+   ========================================================== */
+
+/* selector de emojis reutilizable: quien lo usa decide dónde se coloca */
+.emojis {
+  width: min(100%, 420px);
+  max-height: 220px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.25rem;
+  padding: 0.6rem;
+  overflow-y: auto;
+  background: #0b1a22;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.emojis-btn {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.emojis-btn:hover {
+  background: rgba(0, 149, 217, 0.35);
+  transform: scale(1.15);
+}
+
+.emojis-btn:focus-visible {
+  outline: 3px solid rgba(255, 212, 0, 0.5);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .emojis {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+
+/* ==========================================================
+   ==========================================================
+   =================   Estilos de Chat.jsx   ================
+   ==========================================================
+   ========================================================== */
+
+/* el panel se aprieta para que la conversación ocupe casi todo */
+.home-panel:has(.conv) {
+  align-items: stretch;
+  padding: clamp(0.5rem, 1vw, 0.9rem);
+  overflow: hidden;
+}
+
+.conv {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ---------- CABECERA ---------- */
+.conv-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+.conv-header h2 {
+  font-weight: 800;
+}
+
+.conv-back {
+  padding: 0.4rem 0.9rem;
+  background: none;
+  border: 1.5px solid #0095d9;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.conv-back:hover {
+  background: #0095d9;
+  transform: translateY(-2px);
+}
+
+/* foto redonda (cabecera y mensajes) */
+.conv-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 2px solid rgba(255, 212, 0, 0.6);
+  border-radius: 50%;
+}
+
+/* ---------- MENSAJES ---------- */
+.conv-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 0.5rem 0.5rem 0.5rem 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 212, 0, 0.5) transparent;
+}
+
+.conv-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+/* los de la otra persona, pegados a la izquierda */
+.conv-msg.them {
+  align-self: flex-start;
+}
+
+/* los nuestros, pegados a la derecha (la foto pasa al lado derecho) */
+.conv-msg.me {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+/* burbuja larga */
+.conv-bubble {
+  max-width: min(70vw, 640px);
+  padding: 0.65rem 1.1rem;
+  border-radius: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.conv-bubble p {
+  overflow-wrap: anywhere;
+}
+
+.conv-bubble time {
+  display: block;
+  margin-top: 0.15rem;
+  text-align: right;
+  opacity: 0.7;
+}
+
+/* otra persona: amarillo */
+.conv-msg.them .conv-bubble {
+  background: #ffd400;
+  color: #222;
+  border-bottom-left-radius: 6px;
+}
+
+/* nosotros: azul */
+.conv-msg.me .conv-bubble {
+  background: #0095d9;
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+/* ---------- BARRA PARA ESCRIBIR ---------- */
+.conv-composer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+/* el selector de emojis se abre encima de la barra */
+.conv-composer .emojis {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 10;
+}
+
+.conv-emoji-toggle {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.conv-emoji-toggle:hover,
+.conv-emoji-toggle[aria-expanded='true'] {
+  background: #0095d9;
+  border-color: #ffd400;
+}
+
+.conv-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1.1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font: inherit;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.conv-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.conv-input:focus {
+  border-color: #0095d9;
+  box-shadow: 0 0 0 3px rgba(0, 149, 217, 0.3);
+}
+
+.conv-send {
+  flex-shrink: 0;
+  padding: 0.7rem 1.4rem;
+  background: #ffd400;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: #222;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.conv-send:hover {
+  background: #ffe34d;
+  transform: translateY(-2px);
+}
+
+.conv-back:focus-visible,
+.conv-emoji-toggle:focus-visible,
+.conv-send:focus-visible {
+  outline: 3px solid rgba(255, 212, 0, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---------- MÓVIL ---------- */
+@media (max-width: 768px) {
+  .conv-bubble {
+    max-width: 78vw;
+  }
+
+  .conv-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .conv-send {
+    padding: 0.7rem 1rem;
   }
 }

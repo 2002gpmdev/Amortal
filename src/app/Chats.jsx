@@ -17,10 +17,8 @@ const PEOPLE = [
   { id: 6, name: 'Laura', age: 26, city: 'Gandia' },
 ]
 
-// TODO: abrir la conversación cuando exista la lógica
-const handleOpenChat = (id) => console.log('Abrir chat:', id)
-
-function Chats() {
+// onOpenChat la pasa Home: recibe el id de la persona cuyo chat se abre
+function Chats({ onOpenChat }) {
   return (
     <div className="chats">
       {PEOPLE.map((person) => (
@@ -40,7 +38,7 @@ function Chats() {
           <button
             type="button"
             className="chat-btn"
-            onClick={() => handleOpenChat(person.id)}
+            onClick={() => onOpenChat(person.id)}
           >
             Abrir chat
           </button>

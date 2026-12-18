@@ -58,6 +58,12 @@ function Settings() {
   // TODO: guardar los ajustes en el backend
   const handleSubmit = (e) => e.preventDefault()
 
+  // TODO: abrir el formulario para cambiar el correo cuando exista la lógica
+  const handleChangeEmail = () => console.log('Cambiar correo electrónico')
+
+  // TODO: abrir el formulario para cambiar la contraseña cuando exista la lógica
+  const handleChangePassword = () => console.log('Cambiar contraseña')
+
   // TODO: pedir confirmación y deshabilitar la cuenta cuando exista la lógica
   const handleDisable = () => console.log('Deshabilitar cuenta')
 
@@ -246,15 +252,27 @@ function Settings() {
         </div>
       </div>
 
-      {/* ABAJO DEL TODO, A LA DERECHA */}
+      {/* ABAJO DEL TODO: cuenta a la izquierda, guardar y peligro a la derecha */}
       <footer className="settings-footer">
-        <button type="submit" className="settings-save">
-          Guardar cambios
-        </button>
+        <div className="settings-footer-group">
+          <button type="button" className="settings-secondary" onClick={handleChangeEmail}>
+            Cambiar correo electrónico
+          </button>
 
-        <button type="button" className="settings-danger" onClick={handleDisable}>
-          Deshabilitar cuenta
-        </button>
+          <button type="button" className="settings-secondary" onClick={handleChangePassword}>
+            Cambiar contraseña
+          </button>
+        </div>
+
+        <div className="settings-footer-group">
+          <button type="submit" className="settings-save">
+            Guardar cambios
+          </button>
+
+          <button type="button" className="settings-danger" onClick={handleDisable}>
+            Deshabilitar cuenta
+          </button>
+        </div>
       </footer>
     </form>
   )
