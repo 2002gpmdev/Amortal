@@ -364,6 +364,473 @@
 }
 
 
+/* ==========================================================
+   ==========================================================
+   ===============   Estilos de UpdateProfile.jsx   =========
+   ==========================================================
+   ========================================================== */
+
+/* el panel se aprieta para que el editor ocupe casi todo */
+.home-panel:has(.update) {
+  align-items: stretch;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  overflow: hidden;
+}
+
+.update {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* ---------- CABECERA ---------- */
+.update-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.update-top h1 {
+  font-weight: 800;
+}
+
+.update-hint {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- CUERPO: dos columnas con scroll ---------- */
+.update-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: start;
+  padding-right: 0.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 212, 0, 0.5) transparent;
+}
+
+.update-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* tarjetas de cada apartado */
+.update-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.update-card h3 {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd400;
+}
+
+.update-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.update-counter {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+/* ---------- DATOS FIJOS (solo lectura) ---------- */
+.update-locked {
+  background: rgba(0, 0, 0, 0.25);
+  border-style: dashed;
+}
+
+.update-locked-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.update-locked-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.update-locked-row:last-child {
+  border-bottom: none;
+}
+
+.update-locked-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.update-locked-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.update-locked-label {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.update-locked-value {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  overflow-wrap: anywhere;
+}
+
+.update-lock {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* ---------- CAMPOS ---------- */
+.update-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.update-field label {
+  font-weight: 700;
+  color: #0095d9;
+}
+
+.update-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  font: inherit;
+  color: white;
+  color-scheme: dark;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.update-control::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.update-control:focus {
+  border-color: #0095d9;
+  box-shadow: 0 0 0 3px rgba(0, 149, 217, 0.3);
+}
+
+.update-control option {
+  background: #0b1a22;
+  color: white;
+}
+
+.update-textarea {
+  resize: vertical;
+  min-height: 6rem;
+  padding-right: 3.5rem;
+  line-height: 1.5;
+}
+
+.update-error {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+/* ---------- EMOJIS (en Sobre mí e Intereses) ---------- */
+.update-emoji-wrap {
+  position: relative;
+}
+
+/* el selector se abre debajo del campo */
+.update-emoji-wrap .emojis {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 10;
+}
+
+.update-emoji-toggle {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.update-emoji-toggle:hover,
+.update-emoji-toggle[aria-expanded='true'] {
+  background: #0095d9;
+  border-color: #ffd400;
+}
+
+/* dentro del cuadro de Sobre mí: arriba a la derecha */
+.update-emoji-corner {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+/* ---------- FOTOS ---------- */
+.update-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.update-slot {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.update-slot.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px dashed rgba(0, 149, 217, 0.7);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.update-slot.empty:hover {
+  background: rgba(0, 149, 217, 0.25);
+  border-color: #ffd400;
+  transform: translateY(-2px);
+}
+
+.update-slot.empty span {
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1;
+  color: #0095d9;
+}
+
+.update-slot.filled {
+  border: 2px solid rgba(255, 212, 0, 0.35);
+}
+
+.update-slot.filled img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.update-slot-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.65);
+  border: none;
+  border-radius: 50%;
+  font: inherit;
+  line-height: 1;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.update-slot-remove:hover {
+  background: #d62f2f;
+}
+
+/* ---------- INTERESES ---------- */
+.update-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.update-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+  background: rgba(0, 149, 217, 0.25);
+  border: 1px solid rgba(0, 149, 217, 0.7);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.update-chip-remove {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border: none;
+  border-radius: 50%;
+  font: inherit;
+  line-height: 1;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.update-chip-remove:hover {
+  background: #ffd400;
+  color: #222;
+}
+
+/* fila para añadir un interés: emoji, campo y botón */
+.update-add-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.update-add-row .update-control {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- BUSCADOR DE CIUDAD ---------- */
+.update-combo {
+  position: relative;
+}
+
+.update-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 4px;
+  padding: 0.25rem;
+  list-style: none;
+  background: #0b1a22;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.update-options li {
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.update-options li:hover {
+  background: rgba(0, 149, 217, 0.35);
+}
+
+.update-options .update-option-empty {
+  color: rgba(255, 255, 255, 0.5);
+  cursor: default;
+}
+
+.update-options .update-option-empty:hover {
+  background: none;
+}
+
+/* ---------- BOTONES ---------- */
+.update-btn {
+  flex-shrink: 0;
+  padding: 0.6rem 1.3rem;
+  background: none;
+  border: 1.5px solid #0095d9;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.update-btn:hover {
+  background: #0095d9;
+  transform: translateY(-2px);
+}
+
+.update-btn-main {
+  background: #ffd400;
+  border-color: #ffd400;
+  color: #222;
+}
+
+.update-btn-main:hover {
+  background: #ffe34d;
+}
+
+.update-btn:focus-visible,
+.update-emoji-toggle:focus-visible,
+.update-slot:focus-visible,
+.update-slot-remove:focus-visible,
+.update-chip-remove:focus-visible {
+  outline: 3px solid rgba(255, 212, 0, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---------- MÓVIL ---------- */
+@media (max-width: 768px) {
+  .update-body {
+    grid-template-columns: 1fr;
+  }
+
+  .update-actions {
+    width: 100%;
+  }
+
+  .update-actions .update-btn {
+    flex: 1;
+  }
+}
+
 
 
 /* ==========================================================
@@ -1230,8 +1697,6 @@
     grid-template-columns: repeat(6, 1fr);
   }
 }
-
-
 /* ==========================================================
    ==========================================================
    =================   Estilos de Chat.jsx   ================
@@ -1284,6 +1749,27 @@
 
 .conv-back:hover {
   background: #0095d9;
+  transform: translateY(-2px);
+}
+
+/* denunciar chat: fondo rojo, texto blanco, al final de la cabecera */
+.conv-report {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.45rem 1.1rem;
+  background: #d62f2f;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.conv-report:hover {
+  background: #ef4444;
   transform: translateY(-2px);
 }
 
@@ -1450,8 +1936,22 @@
   outline-offset: 2px;
 }
 
+.conv-report:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
 /* ---------- MÓVIL ---------- */
 @media (max-width: 768px) {
+  .conv-header {
+    gap: 0.5rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .conv-report {
+    padding: 0.4rem 0.8rem;
+  }
+
   .conv-bubble {
     max-width: 78vw;
   }

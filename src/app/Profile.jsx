@@ -25,10 +25,8 @@ const getAge = (birthdate) => {
 
 const AGE = getAge(BIRTHDATE)
 
-// TODO: abrir el editor de perfil cuando exista la lógica
-const handleEditProfile = () => console.log('Editar perfil')
-
-function Profile() {
+// onEdit la pasa Home: abre el editor de perfil
+function Profile({ onEdit }) {
   return (
     <div className="profile">
       {/* IZQUIERDA: carrusel de fotos */}
@@ -48,7 +46,7 @@ function Profile() {
           <button
             type="button"
             className="profile-btn profile-btn-main"
-            onClick={handleEditProfile}
+            onClick={onEdit}
           >
             ✏️ Editar perfil
           </button>

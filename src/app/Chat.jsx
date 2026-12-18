@@ -59,6 +59,10 @@ function Chat({ chatId, onBack }) {
         </button>
         <img className="conv-avatar" src={imgThem} alt="" />
         <h2>{name}</h2>
+
+        <button type="button" className="conv-report">
+          🚩 Denunciar chat
+        </button>
       </header>
 
       {/* MENSAJES */}
